@@ -43,6 +43,8 @@ jobs:
         echo "DEPLOY_BRANCH=gh-pages" >> $GITHUB_OUTPUT
     - name: Deploy website
       env:
+        PAGES_REPO_NWO: ${{ github.repository }}
+        JEKYLL_GITHUB_TOKEN: ${{ github.token }}
         SRC_BRANCH: ${{ steps.setup.outputs.SRC_BRANCH }}
         DEPLOY_BRANCH: ${{ steps.setup.outputs.DEPLOY_BRANCH }}
         NO_PUSH: ${{ steps.setup.outputs.NO_PUSH }}
